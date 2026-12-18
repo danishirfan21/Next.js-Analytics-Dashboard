@@ -10,6 +10,7 @@
 
 # next.js
 /.next/
+/.next-build/
 /out/
 
 # production
@@ -36,3 +37,5 @@ next-dev.err.log
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+design_reference
