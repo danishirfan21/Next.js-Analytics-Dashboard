@@ -9,6 +9,11 @@ function dateValue(date: Date | null) { return date ? date.toISOString().slice(0
 export default function MobileFilters({ filters }: { filters: AnalyticsFilters }) {
   const router = useRouter(); const pathname = usePathname(); const params = useSearchParams()
   const [open, setOpen] = useState(false); const trigger = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const openFilters = () => setOpen(true)
+    document.addEventListener('trace:open-filters', openFilters)
+    return () => document.removeEventListener('trace:open-filters', openFilters)
+  }, [])
   const [draft, setDraft] = useState({ start: dateValue(filters.startDate), end: dateValue(filters.endDate), customer: filters.userType, channel: filters.source })
   useEffect(() => { if (!open) setDraft({ start: dateValue(filters.startDate), end: dateValue(filters.endDate), customer: filters.userType, channel: filters.source }) }, [filters, open])
   useEffect(() => {
