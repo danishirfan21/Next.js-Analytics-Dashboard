@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Commissioner, Crimson_Pro } from 'next/font/google'
 import GoogleTagManager from '@/components/GoogleTagManager'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const commissioner = Commissioner({ subsets: ['latin'], variable: '--font-commissioner' })
+const crimson = Crimson_Pro({ subsets: ['latin'], variable: '--font-crimson' })
 
 export const metadata: Metadata = {
   title: 'Analytics Dashboard',
@@ -17,7 +18,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={`${commissioner.variable} ${crimson.variable}`}>
         <GoogleTagManager containerId={process.env.NEXT_PUBLIC_GTM_ID} />
         {children}
       </body>

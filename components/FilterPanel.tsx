@@ -1,6 +1,6 @@
 'use client'
 
-import { FilterPanelProps, TrafficSource, UserType } from '@/types/analytics'
+import { FilterPanelProps } from '@/types/analytics'
 import { format } from 'date-fns'
 
 export default function FilterPanel({ filters, onFilterChange }: FilterPanelProps) {

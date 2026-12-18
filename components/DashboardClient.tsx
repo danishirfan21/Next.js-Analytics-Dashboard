@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { AnalyticsData, AnalyticsFilters, ChartDataPoint, LineChartDataPoint, PieChartDataPoint } from '@/types/analytics'
+import { AnalyticsData, AnalyticsFilters } from '@/types/analytics'
 import { filterAnalyticsData, aggregateMetrics } from '@/lib/analyticsApi'
 import FilterPanel from './FilterPanel'
 import BarChart from './charts/BarChart'

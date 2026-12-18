@@ -128,8 +128,9 @@ describe('analyticsApi', () => {
       expect(result.totalVisitors).toBe(1500)
       expect(result.totalRevenue).toBe(7500)
       expect(result.totalConversions).toBe(150)
-      expect(result.avgBounceRate).toBeCloseTo(0.45, 2)
-      expect(result.avgSessionDuration).toBeCloseTo(176.67, 2)
+      // Weighted by sessions: (225 + 240 + 200) / (500 + 600 + 400)
+      expect(result.avgBounceRate).toBeCloseTo(665 / 1500, 2)
+      expect(result.avgSessionDuration).toBeCloseTo(180, 2)
     })
 
     it('returns zeros for empty data', () => {

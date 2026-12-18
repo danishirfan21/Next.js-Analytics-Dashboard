@@ -1,40 +1,32 @@
 import { AnalyticsData, TrafficSource, UserType } from '@/types/analytics'
-import { subDays, format } from 'date-fns'
 
 const sources: TrafficSource[] = ['organic', 'paid', 'social', 'direct', 'referral']
 const userTypes: UserType[] = ['new', 'returning', 'premium']
+const sourceWeight: Record<TrafficSource, number> = { organic: 1.35, paid: 0.78, social: 0.62, direct: 1, referral: 0.5 }
+const segmentWeight: Record<UserType, number> = { new: 1.2, returning: 0.85, premium: 0.38 }
 
-// Generate mock analytics data for the past 30 days
-export function generateMockAnalyticsData(days: number = 30): AnalyticsData[] {
-  const data: AnalyticsData[] = []
+function hash(value: string) { return Array.from(value).reduce((total, character) => ((total << 5) - total + character.charCodeAt(0)) | 0, 0) >>> 0 }
+function isoDate(day: number) { return `2025-01-${String(day).padStart(2, '0')}` }
 
-  for (let i = days - 1; i >= 0; i--) {
-    const date = subDays(new Date(), i)
-    const dateStr = format(date, 'yyyy-MM-dd')
-
-    // Generate multiple entries per day for different sources and user types
-    sources.forEach((source) => {
-      userTypes.forEach((userType) => {
-        const baseMultiplier = source === 'organic' ? 1.5 : 1
-        const userMultiplier = userType === 'premium' ? 1.2 : userType === 'returning' ? 1.1 : 1
-
-        data.push({
-          id: `${dateStr}-${source}-${userType}`,
-          date: dateStr,
-          pageViews: Math.floor(Math.random() * 1000 * baseMultiplier * userMultiplier) + 500,
-          uniqueVisitors: Math.floor(Math.random() * 500 * baseMultiplier * userMultiplier) + 200,
-          bounceRate: Math.random() * 0.4 + 0.3, // 30-70%
-          avgSessionDuration: Math.floor(Math.random() * 300) + 60, // 60-360 seconds
-          conversions: Math.floor(Math.random() * 50 * userMultiplier) + 10,
-          revenue: Math.floor(Math.random() * 5000 * userMultiplier) + 1000,
-          source,
-          userType,
-        })
-      })
-    })
+/** Reproducible January facts. Visitor IDs allow correct period-level deduplication. */
+export function generateMockAnalyticsData(days = 31): AnalyticsData[] {
+  const records: AnalyticsData[] = []
+  for (let day = 1; day <= days; day += 1) {
+    for (const source of sources) for (const userType of userTypes) {
+      const key = `${day}-${source}-${userType}`
+      const variation = hash(key) % 19
+      const poolSize = Math.round(180 * sourceWeight[source] * segmentWeight[userType])
+      const visitorCount = Math.max(8, Math.round(poolSize * (0.33 + variation / 100)))
+      const visitorIds = Array.from({ length: visitorCount }, (_, index) => `${source}-${userType}-${(index + day * 11) % poolSize}`)
+      const sessions = visitorCount + Math.round(visitorCount * (0.12 + (variation % 4) / 100))
+      const bounceRate = 0.27 + (variation % 14) / 100 + (source === 'social' ? 0.06 : 0)
+      const bouncedSessions = Math.round(sessions * bounceRate)
+      const averageDuration = 168 + variation * 3 + (userType === 'premium' ? 48 : 0)
+      const conversions = Math.max(1, Math.round(visitorCount * (0.026 + (userType === 'premium' ? 0.026 : userType === 'returning' ? 0.012 : 0))))
+      records.push({ id: key, date: isoDate(day), pageViews: sessions * (3 + variation % 3), sessions, bouncedSessions, totalSessionDuration: sessions * averageDuration, conversions, revenue: conversions * (userType === 'premium' ? 158 : userType === 'returning' ? 96 : 62), source, userType, visitorIds, uniqueVisitors: visitorIds.length, bounceRate: bouncedSessions / sessions, avgSessionDuration: averageDuration })
+    }
   }
-
-  return data
+  return records
 }
 
 export const mockAnalyticsData = generateMockAnalyticsData()
