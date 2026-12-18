@@ -18,6 +18,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){}})();` }} />
+      </head>
       <body className={`${commissioner.variable} ${crimson.variable}`}>
         <GoogleTagManager containerId={process.env.NEXT_PUBLIC_GTM_ID} />
         {children}
