@@ -56,10 +56,12 @@ jobs:
         run: npm test -- --coverage
 
       - name: Upload coverage reports
-        uses: codecov/codecov-action@v3
-        if: always()
+        uses: codecov/codecov-action@v5
+        if: success() && vars.CODECOV_ENABLED == 'true'
         with:
+          token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage/lcov.info
+          fail_ci_if_error: false
           flags: unittests
           name: codecov-umbrella
 
@@ -86,10 +88,14 @@ jobs:
         run: npm run build
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: build-output
-          path: .next
+          path: |
+            .next
+            !.next/cache/**
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 7
 
   # Deploy to Vercel (Production)
@@ -97,7 +103,11 @@ jobs:
     runs-on: ubuntu-latest
     name: Deploy to Vercel (Production)
     needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: vars.VERCEL_ENABLED == 'true' && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     environment:
       name: production
       url: ${{ steps.deploy.outputs.url }}
@@ -105,6 +115,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Validate Vercel configuration
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Vercel token, organization and project IDs are required."
+            exit 1
+          fi
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
@@ -132,7 +149,11 @@ jobs:
     runs-on: ubuntu-latest
     name: Deploy to Vercel (Preview)
     needs: build
-    if: github.event_name == 'pull_request'
+    if: vars.VERCEL_ENABLED == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     environment:
       name: preview
       url: ${{ steps.deploy.outputs.url }}
@@ -140,6 +161,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Validate Vercel configuration
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Vercel token, organization and project IDs are required."
+            exit 1
+          fi
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
