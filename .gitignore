@@ -12,6 +12,7 @@
 /.next/
 /.next-build/
 /.next-e2e/
+/.next-perf*/
 /playwright-report/
 /test-results/
 /out/

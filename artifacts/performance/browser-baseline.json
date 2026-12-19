@@ -1,0 +1,481 @@
+{
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "browser": "159.0.8154.107",
+    "viewport": "1440x1000",
+    "colorScheme": "light",
+    "interactionThrottling": "none"
+  },
+  "methodology": {
+    "lighthouseRuns": 3,
+    "lighthousePreset": "desktop",
+    "warmups": 2,
+    "iterations": 5,
+    "interactionTiming": "Wall clock including Playwright actions and visible state waits; resets excluded"
+  },
+  "loads": [
+    {
+      "route": "/",
+      "samples": [
+        {
+          "lcpMs": 827.4291499999999,
+          "cls": 0,
+          "tbtMs": 140.5,
+          "fcpMs": 433.92915,
+          "speedIndexMs": 798.4668561354567,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "lcpMs": 804.6742999999999,
+          "cls": 0,
+          "tbtMs": 140.9999999999999,
+          "fcpMs": 408.1743,
+          "speedIndexMs": 559.5047307303093,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "lcpMs": 850.6914,
+          "cls": 0,
+          "tbtMs": 81,
+          "fcpMs": 399.19140000000004,
+          "speedIndexMs": 821.0365723638666,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ]
+    },
+    {
+      "route": "/acquisition",
+      "samples": [
+        {
+          "lcpMs": 805.9734999999998,
+          "cls": 0,
+          "tbtMs": 52,
+          "fcpMs": 390.9735,
+          "speedIndexMs": 620.5793380000225,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "lcpMs": 779.8662000000002,
+          "cls": 0,
+          "tbtMs": 142.5,
+          "fcpMs": 389.8662,
+          "speedIndexMs": 471.03598775020015,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "lcpMs": 749.9664,
+          "cls": 0,
+          "tbtMs": 148.5,
+          "fcpMs": 395.9664,
+          "speedIndexMs": 411.21817025021653,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ]
+    },
+    {
+      "route": "/customers",
+      "samples": [
+        {
+          "lcpMs": 810.317,
+          "cls": 0,
+          "tbtMs": 137,
+          "fcpMs": 408.4755,
+          "speedIndexMs": 485.93738874971814,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "lcpMs": 744.6039499999999,
+          "cls": 0,
+          "tbtMs": 100.99999999999989,
+          "fcpMs": 388.60395,
+          "speedIndexMs": 495.7517810989063,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "lcpMs": 751.83115,
+          "cls": 0,
+          "tbtMs": 179.94590000000017,
+          "fcpMs": 393.83115,
+          "speedIndexMs": 518.9524452504179,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ]
+    },
+    {
+      "route": "/engagement",
+      "samples": [
+        {
+          "lcpMs": 830.5177,
+          "cls": 0,
+          "tbtMs": 173,
+          "fcpMs": 390.0177,
+          "speedIndexMs": 646.5873656672863,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "lcpMs": 843.7436500000001,
+          "cls": 0,
+          "tbtMs": 167.00000000000023,
+          "fcpMs": 412.24365,
+          "speedIndexMs": 664.9614705630829,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        },
+        {
+          "lcpMs": 890.1021000000001,
+          "cls": 0,
+          "tbtMs": 129.5,
+          "fcpMs": 387.6021,
+          "speedIndexMs": 863.3523988717587,
+          "jsTransferBytes": 213638,
+          "jsResourceBytes": null,
+          "settings": {
+            "formFactor": "desktop",
+            "screenEmulation": {
+              "mobile": false,
+              "width": 1350,
+              "height": 940,
+              "deviceScaleFactor": 1,
+              "disabled": false
+            },
+            "throttlingMethod": "simulate",
+            "throttling": {
+              "rttMs": 40,
+              "throughputKbps": 10240,
+              "requestLatencyMs": 0,
+              "downloadThroughputKbps": 0,
+              "uploadThroughputKbps": 0,
+              "cpuSlowdownMultiplier": 1
+            }
+          },
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+        }
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "route": "/",
+      "requests": 9,
+      "transferBytes": 211288,
+      "decodedBytes": 756033
+    },
+    {
+      "route": "/acquisition",
+      "requests": 9,
+      "transferBytes": 211288,
+      "decodedBytes": 756033
+    },
+    {
+      "route": "/customers",
+      "requests": 9,
+      "transferBytes": 211288,
+      "decodedBytes": 756033
+    },
+    {
+      "route": "/engagement",
+      "requests": 9,
+      "transferBytes": 211287,
+      "decodedBytes": 756032
+    }
+  ],
+  "timings": {
+    "clientNavigation": {
+      "median": 173.81599999999162,
+      "p95": 193.26420000000508,
+      "samples": [
+        169.0174999999872,
+        181.80890000000363,
+        167.55449999999837,
+        173.81599999999162,
+        193.26420000000508
+      ]
+    },
+    "filterToRender": {
+      "median": 73.80299999998533,
+      "p95": 86.16109999999753,
+      "samples": [
+        77.1529000000155,
+        73.80299999998533,
+        86.16109999999753,
+        71.18610000002082,
+        70.56659999999101
+      ]
+    },
+    "metricSwitch": {
+      "median": 90.45170000000508,
+      "p95": 94.71160000000964,
+      "samples": [
+        83.79129999998258,
+        94.71160000000964,
+        94.34270000000834,
+        90.45170000000508,
+        88.11469999997644
+      ]
+    },
+    "granularitySwitch": {
+      "median": 94.00220000001718,
+      "p95": 97.0058999999892,
+      "samples": [
+        94.11979999998584,
+        87.74770000000717,
+        97.0058999999892,
+        94.00220000001718,
+        86.34189999999944
+      ]
+    },
+    "chartPin": {
+      "median": 67.47709999998915,
+      "p95": 71.82260000001406,
+      "samples": [
+        67.05520000000251,
+        55.476199999975506,
+        71.82260000001406,
+        68.9257000000216,
+        67.47709999998915
+      ]
+    },
+    "tableSort": {
+      "median": 62.037000000011176,
+      "p95": 65.57510000001639,
+      "samples": [
+        60.014300000009825,
+        61.66759999998612,
+        65.57510000001639,
+        62.037000000011176,
+        62.219000000011874
+      ]
+    }
+  }
+}

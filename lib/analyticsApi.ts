@@ -19,8 +19,22 @@ export function filterAnalyticsData(data: AnalyticsData[], filters: AnalyticsFil
 }
 
 export function aggregateMetrics(data: AnalyticsData[]): AggregatedMetrics {
-  const visitors = new Set(data.flatMap((item) => item.visitorIds ?? Array.from({ length: item.uniqueVisitors }, (_, index) => `${item.id}-${index}`)))
-  const total = data.reduce((sum, item) => { const sessions = item.sessions ?? item.uniqueVisitors; const bounced = item.bouncedSessions ?? sessions * item.bounceRate; const duration = item.totalSessionDuration ?? sessions * item.avgSessionDuration; return { pageViews: sum.pageViews + item.pageViews, sessions: sum.sessions + sessions, bounced: sum.bounced + bounced, duration: sum.duration + duration, revenue: sum.revenue + item.revenue, conversions: sum.conversions + item.conversions } }, { pageViews: 0, sessions: 0, bounced: 0, duration: 0, revenue: 0, conversions: 0 })
+  const visitors = new Set<string>()
+  const total = { pageViews: 0, sessions: 0, bounced: 0, duration: 0, revenue: 0, conversions: 0 }
+  for (const item of data) {
+    if (item.visitorIds) {
+      for (const id of item.visitorIds) visitors.add(id)
+    } else {
+      for (let index = 0; index < item.uniqueVisitors; index++) visitors.add(`${item.id}-${index}`)
+    }
+    const sessions = item.sessions ?? item.uniqueVisitors
+    total.pageViews += item.pageViews
+    total.sessions += sessions
+    total.bounced += item.bouncedSessions ?? sessions * item.bounceRate
+    total.duration += item.totalSessionDuration ?? sessions * item.avgSessionDuration
+    total.revenue += item.revenue
+    total.conversions += item.conversions
+  }
   return { totalPageViews: total.pageViews, totalVisitors: visitors.size, totalSessions: total.sessions, avgBounceRate: total.sessions ? total.bounced / total.sessions : 0, avgSessionDuration: total.sessions ? total.duration / total.sessions : 0, totalRevenue: total.revenue, totalConversions: total.conversions, eventsPerVisitor: visitors.size ? total.conversions / visitors.size : 0, revenuePerVisitor: visitors.size ? total.revenue / visitors.size : 0 }
 }
 
@@ -30,6 +44,11 @@ export function aggregateBySegment(data: AnalyticsData[]) { return grouped(data,
 function weekKey(date: string) { const value = new Date(`${date}T00:00:00Z`); const weekday = value.getUTCDay() || 7; value.setUTCDate(value.getUTCDate() - weekday + 1); return value.toISOString().slice(0, 10) }
 export function aggregateTrend(data: AnalyticsData[], granularity: Granularity = 'daily'): TrendPoint[] {
   const buckets = new Map<string, AnalyticsData[]>()
-  data.forEach((item) => { const key = granularity === 'daily' ? item.date : weekKey(item.date); buckets.set(key, [...(buckets.get(key) ?? []), item]) })
+  for (const item of data) {
+    const key = granularity === 'daily' ? item.date : weekKey(item.date)
+    const bucket = buckets.get(key)
+    if (bucket) bucket.push(item)
+    else buckets.set(key, [item])
+  }
   return Array.from(buckets.entries()).sort(([a], [b]) => a.localeCompare(b)).map(([date, records]) => { const metrics = aggregateMetrics(records); const printable = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`)); return { date, label: granularity === 'daily' ? printable : `Week of ${printable}`, pageViews: metrics.totalPageViews, visitors: metrics.totalVisitors, bounceRate: metrics.totalSessions ? metrics.avgBounceRate : null, avgSessionDuration: metrics.totalSessions ? metrics.avgSessionDuration : null, conversions: metrics.totalConversions } })
 }
