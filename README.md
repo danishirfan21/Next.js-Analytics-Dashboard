@@ -35,6 +35,17 @@ npm test -- --runInBand
 npm run build
 ```
 
+### Browser regression tests
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+The suite starts its own Next.js server on port 3101 and runs Chromium desktop and mobile projects against the deterministic January demo data. On Linux CI, install system dependencies with `npx playwright install --with-deps chromium`. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to use an existing Chromium installation. Failure screenshots and traces are saved in `test-results/` and the HTML report in `playwright-report/`. Open it with `npx playwright show-report`.
+
+Automated axe checks cover representative screens and filter controls. Manual assistive-technology testing remains necessary.
+
 See [the manual review guide](docs/manual-review-guide.md) for architecture, metric definitions, acceptance checks, and known limitations.
 
 ## Reporting definitions

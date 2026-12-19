@@ -3,6 +3,7 @@ import { ReportingState, ReportingSkeleton } from '@/components/trace/ReportingS
 import { aggregateMetrics, aggregateTrend, filterAnalyticsData } from '@/lib/analyticsApi'
 import { mockAnalyticsData } from '@/lib/mockData'
 import { formatReportMetric } from '@/lib/reportFormatting'
+import ReportError from '@/app/error'
 
 const replace = jest.fn()
 jest.mock('next/navigation', () => ({
@@ -23,6 +24,15 @@ it('distinguishes invalid ranges and announces loading', () => {
   expect(screen.getByRole('alert')).toHaveTextContent('end date on or after the start date')
   rerender(<ReportingSkeleton />)
   expect(screen.getByRole('status')).toHaveAttribute('aria-busy', 'true')
+})
+
+it('offers a retry and a return link from the report error boundary', () => {
+  const reset = jest.fn()
+  render(<ReportError error={new Error('Report unavailable')} reset={reset} />)
+  expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong')
+  fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
+  expect(reset).toHaveBeenCalledTimes(1)
+  expect(screen.getByRole('link', { name: 'Return to Overview' })).toHaveAttribute('href', '/')
 })
 
 it('handles empty records and genuine zero revenue without inventing trends', () => {

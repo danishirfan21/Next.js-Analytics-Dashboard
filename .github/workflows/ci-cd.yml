@@ -65,11 +65,36 @@ jobs:
           flags: unittests
           name: codecov-umbrella
 
+  browser-tests:
+    runs-on: ubuntu-latest
+    name: Playwright Browser Tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Run browser regression tests
+        run: npm run test:e2e
+      - name: Upload browser failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 7
+
   # Build Application
   build:
     runs-on: ubuntu-latest
     name: Build Application
-    needs: [lint-and-type-check, test]
+    needs: [lint-and-type-check, test, browser-tests]
 
     steps:
       - name: Checkout code
