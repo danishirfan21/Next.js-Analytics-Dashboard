@@ -1,0 +1,130 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "path": "/",
+      "scroll": 320,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 320,
+      "path": "/acquisition",
+      "scroll": 320,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 320,
+      "path": "/customers",
+      "scroll": 320,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 320,
+      "path": "/engagement",
+      "scroll": 320,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 768,
+      "path": "/",
+      "scroll": 768,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 768,
+      "path": "/acquisition",
+      "scroll": 768,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 768,
+      "path": "/customers",
+      "scroll": 768,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 768,
+      "path": "/engagement",
+      "scroll": 768,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 1024,
+      "path": "/",
+      "scroll": 1024,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 1024,
+      "path": "/acquisition",
+      "scroll": 1024,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 1024,
+      "path": "/customers",
+      "scroll": 1024,
+      "overflow": [],
+      "charts": []
+    },
+    {
+      "width": 1024,
+      "path": "/engagement",
+      "scroll": 1024,
+      "overflow": [],
+      "charts": []
+    }
+  ],
+  "checks": [
+    {
+      "name": "date picker Escape",
+      "pass": true
+    },
+    {
+      "name": "customer filter and reset",
+      "pass": true
+    },
+    {
+      "name": "metric and granularity",
+      "pass": true
+    },
+    {
+      "name": "theme switching",
+      "pass": true
+    },
+    {
+      "name": "chart legend and pin",
+      "pass": true
+    },
+    {
+      "name": "table sort",
+      "pass": true
+    },
+    {
+      "name": "invalid state",
+      "pass": true
+    },
+    {
+      "name": "empty state",
+      "pass": true
+    },
+    {
+      "name": "mobile sheet cancel and focus",
+      "pass": true
+    },
+    {
+      "name": "mobile expandable row",
+      "pass": true
+    }
+  ]
+}

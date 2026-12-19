@@ -49,6 +49,15 @@ it('discards mobile drafts on cancel and rejects reversed dates', () => {
   expect(replace).toHaveBeenCalledWith(expect.stringContaining('start=2025-01-01'), { scroll: false })
 })
 
+it('restores focus to the control that opened mobile filters', () => {
+  render(<><button onClick={() => document.dispatchEvent(new Event('trace:open-filters'))}>Filter summary</button><MobileFilters filters={filters} /></>)
+  const summary = screen.getByRole('button', { name: 'Filter summary' })
+  summary.focus()
+  fireEvent.click(summary)
+  fireEvent.keyDown(window, { key: 'Escape' })
+  expect(summary).toHaveFocus()
+})
+
 it('toggles series and pins an accessible readout', () => {
   const data = [{ date: '2025-01-01', label: 'Jan 1', pageViews: 20, visitors: 5, bounceRate: .2, avgSessionDuration: 60, conversions: 2 }]
   render(<InteractiveTrendChart data={data} series={[{ key: 'pageViews', name: 'Page views', color: 'olive' }, { key: 'visitors', name: 'Visitors', color: 'purple' }]} />)

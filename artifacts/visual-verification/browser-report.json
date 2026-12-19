@@ -1,0 +1,250 @@
+[
+  {
+    "slug": "overview",
+    "size": "desktop",
+    "theme": "light",
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "",
+      "chartWidths": [
+        1184
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "overview",
+    "size": "desktop",
+    "theme": "dark",
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "dark",
+      "chartWidths": [
+        1184
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "overview",
+    "size": "mobile",
+    "theme": "light",
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "theme": "",
+      "chartWidths": [
+        326
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "overview",
+    "size": "mobile",
+    "theme": "dark",
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "theme": "dark",
+      "chartWidths": [
+        326
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "acquisition",
+    "size": "desktop",
+    "theme": "light",
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "",
+      "chartWidths": []
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "acquisition",
+    "size": "desktop",
+    "theme": "dark",
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "dark",
+      "chartWidths": []
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "acquisition",
+    "size": "mobile",
+    "theme": "light",
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "theme": "",
+      "chartWidths": []
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "acquisition",
+    "size": "mobile",
+    "theme": "dark",
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "theme": "dark",
+      "chartWidths": []
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "customers",
+    "size": "desktop",
+    "theme": "light",
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "",
+      "chartWidths": []
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "customers",
+    "size": "desktop",
+    "theme": "dark",
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "dark",
+      "chartWidths": []
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "customers",
+    "size": "mobile",
+    "theme": "light",
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "theme": "",
+      "chartWidths": []
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "customers",
+    "size": "mobile",
+    "theme": "dark",
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "theme": "dark",
+      "chartWidths": []
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "engagement",
+    "size": "desktop",
+    "theme": "light",
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "",
+      "chartWidths": [
+        1184,
+        608,
+        608
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "engagement",
+    "size": "desktop",
+    "theme": "dark",
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "theme": "dark",
+      "chartWidths": [
+        1184,
+        608,
+        608
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "engagement",
+    "size": "mobile",
+    "theme": "light",
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "theme": "",
+      "chartWidths": [
+        326,
+        358,
+        358
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  },
+  {
+    "slug": "engagement",
+    "size": "mobile",
+    "theme": "dark",
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "theme": "dark",
+      "chartWidths": [
+        326,
+        358,
+        358
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "violations": []
+  }
+]

@@ -16,6 +16,7 @@ export default function InteractiveTrendChart({ data, series, height = 255 }: { 
   const selected = pinned === null ? null : data[pinned]
   const toggle = (key: string) => setHidden(current => current.includes(key) ? current.filter(k => k !== key) : visible.length > 1 ? [...current, key] : current)
   return <>
+    <div className="trend-legend" aria-label="Chart series">{series.map(item => <button type="button" key={item.key} aria-pressed={visible.some(s => s.key === item.key)} onClick={() => toggle(item.key)}><span aria-hidden="true" style={{ color: item.color }}>━</span> {item.name}</button>)}</div>
     <div style={{ height }} className="min-w-0">
       <ResponsiveContainer>
         <LineChart data={data} onClick={state => {
@@ -28,11 +29,10 @@ export default function InteractiveTrendChart({ data, series, height = 255 }: { 
             <strong>{label}</strong>
             {visible.map(item => <div key={item.key}>{item.name} · {formatValue(item.key, typeof payload.find(p => p.dataKey === item.key)?.value === 'number' ? Number(payload.find(p => p.dataKey === item.key)?.value) : null)}</div>)}
           </div> : null} />
-          {visible.map(item => <Line key={item.key} type="monotone" dataKey={item.key} name={item.name} stroke={item.color} strokeWidth={2.5} dot={data.length === 1} activeDot={{ r: 5 }} connectNulls={false} />)}
+          {visible.map(item => <Line isAnimationActive={false} key={item.key} type="monotone" dataKey={item.key} name={item.name} stroke={item.color} strokeWidth={2.5} dot={data.length === 1} activeDot={{ r: 5 }} connectNulls={false} />)}
         </LineChart>
       </ResponsiveContainer>
     </div>
-    <div className="trend-legend" aria-label="Chart series">{series.map(item => <button type="button" key={item.key} aria-pressed={visible.some(s => s.key === item.key)} onClick={() => toggle(item.key)}><span aria-hidden="true" style={{ color: item.color }}>━</span> {item.name}</button>)}</div>
     {series.length === 1 && <span className="sr-only">One series is displayed.</span>}
     {selected && <div className="trend-readout" role="status">
       <div><strong>{selected.label}</strong>{visible.map(item => <span key={item.key}> · {item.name}: {formatValue(item.key, selected[item.key])}</span>)}</div>

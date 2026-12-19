@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/",
+    "width": 720,
+    "scroll": 720,
+    "rootFont": "32px"
+  },
+  {
+    "path": "/acquisition",
+    "width": 720,
+    "scroll": 720,
+    "rootFont": "32px"
+  },
+  {
+    "path": "/customers",
+    "width": 720,
+    "scroll": 720,
+    "rootFont": "32px"
+  },
+  {
+    "path": "/engagement",
+    "width": 720,
+    "scroll": 720,
+    "rootFont": "32px"
+  }
+]
