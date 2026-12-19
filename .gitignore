@@ -32,8 +32,8 @@ next-dev.out.log
 next-dev.err.log
 
 # local env files
-.env*.local
-.env
+.env*
+!.env.example
 
 # vercel
 .vercel

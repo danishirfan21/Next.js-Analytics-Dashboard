@@ -20,11 +20,13 @@ Trace is a polished four-screen business reporting demo built with Next.js, Type
 ## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
 Open `http://127.0.0.1:3000`.
+
+Use Node.js 24 LTS and npm 11. The repository includes an `.nvmrc` for version managers. Reporting data is deterministic and requires no API credentials. `NEXT_PUBLIC_GTM_ID` is optional and enables Google Tag Manager when set before building.
 
 ## Verify
 
@@ -46,7 +48,11 @@ The suite starts its own Next.js server on port 3101 and runs Chromium desktop a
 
 Automated axe checks cover representative screens and filter controls. Manual assistive-technology testing remains necessary.
 
-See [the manual review guide](docs/manual-review-guide.md) for architecture, metric definitions, acceptance checks, and known limitations.
+See [performance verification](docs/performance.md) for benchmark methodology, results and limitations.
+
+## Deployment
+
+The CI validation jobs run without deployment credentials. To opt into the GitHub Actions Vercel jobs, set the repository variable `VERCEL_ENABLED=true` and configure the `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` secrets. The production job runs on pushes to `main` and the preview job on same-repository pull requests. Vercel's Git integration can also deploy independently when the project is linked. Configure the project to avoid duplicate deployments if using both mechanisms. No live deployment is required for local verification.
 
 ## Reporting definitions
 
