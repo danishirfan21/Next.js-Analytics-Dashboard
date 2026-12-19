@@ -33,7 +33,7 @@ export interface AggregatedMetrics {
   avgSessionDuration: number
   totalRevenue: number
   totalConversions: number
-  conversionRate: number
+  eventsPerVisitor: number
   revenuePerVisitor: number
 }
 
@@ -48,4 +48,4 @@ export interface FilterPanelProps { filters: AnalyticsFilters; onFilterChange: (
 export interface MetricCardProps { title: string; value: string | number; change?: number; icon?: React.ReactNode }
 export type TrendMetric = 'traffic' | 'bounce' | 'duration' | 'conversions'
 export type Granularity = 'daily' | 'weekly'
-export interface TrendPoint { label: string; date: string; pageViews: number; visitors: number; bounceRate: number; avgSessionDuration: number; conversions: number }
+export interface TrendPoint { label: string; date: string; pageViews: number; visitors: number; bounceRate: number | null; avgSessionDuration: number | null; conversions: number }

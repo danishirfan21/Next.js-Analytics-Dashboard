@@ -20,7 +20,7 @@ it('recovers from an empty selection by clearing reporting filters', () => {
 
 it('distinguishes invalid ranges and announces loading', () => {
   const { rerender } = render(<ReportingState kind="invalid" title="" />)
-  expect(screen.getByRole('alert')).toHaveTextContent('End date must be on or after start date')
+  expect(screen.getByRole('alert')).toHaveTextContent('end date on or after the start date')
   rerender(<ReportingSkeleton />)
   expect(screen.getByRole('status')).toHaveAttribute('aria-busy', 'true')
 })
@@ -32,7 +32,7 @@ it('handles empty records and genuine zero revenue without inventing trends', ()
   const zeroRevenue = [{ ...mockAnalyticsData[0], revenue: 0, conversions: 0 }]
   expect(aggregateMetrics(zeroRevenue).totalRevenue).toBe(0)
   expect(aggregateTrend(zeroRevenue)).toHaveLength(1)
-  expect(Number.isFinite(aggregateMetrics([]).conversionRate)).toBe(true)
+  expect(Number.isFinite(aggregateMetrics([]).eventsPerVisitor)).toBe(true)
   expect(formatReportMetric(0, String, 10)).toBe('0')
   expect(formatReportMetric(0, String, 0)).toBe('—')
   expect(formatReportMetric(undefined, String)).toBe('—')

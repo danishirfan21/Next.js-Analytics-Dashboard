@@ -25,7 +25,7 @@ export function ReportingState({ kind = 'empty', dateOnly = false, title }: {
   return <section className="reporting-state" role={kind === 'invalid' ? 'alert' : 'status'}>
     <span className="state-icon" aria-hidden="true">{kind === 'invalid' ? '!' : '⌕'}</span>
     <h2>{kind === 'invalid' ? 'Invalid date range' : dateOnly ? 'No data in date range' : title}</h2>
-    <p>{kind === 'invalid' ? 'End date must be on or after start date.' : dateOnly ? 'Reporting data is available from Jan 1 to Jan 31, 2025.' : 'No recorded activity matches the selected reporting filters.'}</p>
+    <p>{kind === 'invalid' ? 'Enter valid dates with the end date on or after the start date.' : dateOnly ? 'Reporting data is available from Jan 1 to Jan 31, 2025.' : 'No recorded activity matches the selected reporting filters.'}</p>
     <div className="state-actions">
       <button onClick={reset}>Reset filters</button>
       {kind === 'empty' && <button onClick={changeDate}>Change date range</button>}

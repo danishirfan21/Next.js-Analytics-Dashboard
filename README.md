@@ -36,3 +36,12 @@ npm run build
 ```
 
 See [the manual review guide](docs/manual-review-guide.md) for architecture, metric definitions, acceptance checks, and known limitations.
+
+## Reporting definitions
+
+- Page views, revenue and conversion events are summed over matching records.
+- Visitors are distinct IDs within the selected records. Records without IDs are treated as independent visitor counts; cross-record deduplication is unavailable for those records.
+- Bounce rate is bounced sessions divided by sessions. Average session duration is total session seconds divided by sessions. When session counts are absent, the record's visitor count is used as the session weight.
+- Events per visitor is conversion events divided by distinct visitors. One visitor can generate multiple events, so this value can exceed one. The dataset does not identify converted visitors and cannot support a unique-visitor conversion rate.
+- Revenue per visitor is revenue divided by distinct visitors. Ratios with a zero denominator are unavailable.
+- Weeks start on Monday in UTC. Boundary weeks include only records inside the selected inclusive date range. Unique visitors are recalculated for each bucket and are not additive across buckets or groups.
