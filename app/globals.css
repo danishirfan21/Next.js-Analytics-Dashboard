@@ -19,6 +19,32 @@
   --outline: #2E262C; --outline-strong: #52464E;
 }
 :focus-visible { outline: 2px solid #828A3E; outline-offset: 2px; }
+.filter-control { border: 1px solid var(--outline-strong); background: var(--surface-container); color: var(--on-surface); border-radius: 6px; min-height: 36px; padding: 0 12px; font-size: 14px; }
+.filter-control:hover, .report-row:hover { background: var(--surface-container-high); }
+.date-picker { position: relative; }
+.date-panel { position: absolute; top: calc(100% + 6px); right: 0; z-index: 25; width: 280px; padding: 16px; display: grid; gap: 12px; border: 1px solid var(--outline-strong); border-radius: 8px; background: var(--surface-container); color: var(--on-surface); }
+.date-panel h2 { font-size: 18px; }
+.date-panel label { display: grid; gap: 4px; font-size: 13px; color: var(--on-surface-variant); }
+.date-panel input { min-height: 36px; padding: 0 8px; border: 1px solid var(--outline-strong); border-radius: 6px; background: var(--surface); color: var(--on-surface); }
+.date-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.date-presets button, .trend-legend button, .trend-pin-control button, .trend-readout button { border: 1px solid var(--outline-strong); border-radius: 6px; padding: 5px 9px; font-size: 13px; }
+.date-presets button[aria-pressed='true'] { background: var(--surface-container-high); border-color: #828A3E; }
+.date-panel .state-actions { justify-content: flex-end; }
+.date-panel .state-actions button:first-child { background: var(--surface); color: var(--on-surface); border-color: var(--outline-strong); }
+.date-panel .state-actions button:last-child { background: #351E2E; color: #F9F6F2; }
+.dark .date-panel .state-actions button:last-child { background: #B5BC6F; color: #1A1D00; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.trend-legend, .trend-pin-control { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.trend-legend button { color: var(--plum-muted); border-color: var(--plum-grid); }
+.trend-legend button[aria-pressed='false'] { opacity: .65; text-decoration: line-through; }
+.trend-tooltip, .trend-readout { background: #412939; color: #F2ECE4; border: 1px solid #593F50; padding: 8px 12px; border-radius: 6px; font-size: 13px; }
+.trend-readout { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.trend-pin-control button, .trend-readout button { color: var(--on-plum); border-color: var(--plum-grid); }
+.mobile-report summary::marker { color: var(--on-surface-variant); }
+.mobile-report details[open] summary { color: var(--on-surface); }
+@media (prefers-reduced-motion: reduce) {
+  .recharts-wrapper *, .recharts-surface * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 .reporting-state { border: 1px solid var(--outline); background: var(--surface-container); border-radius: 10px; padding: 40px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 .reporting-state h1, .reporting-state h2 { font: 400 22px/30px var(--font-commissioner), sans-serif; }
 .reporting-state p { color: var(--on-surface-variant); font-size: 14px; max-width: 360px; }

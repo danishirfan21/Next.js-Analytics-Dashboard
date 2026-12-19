@@ -19,7 +19,7 @@ export function ReportingState({ kind = 'empty', dateOnly = false, title }: {
     if (window.matchMedia('(max-width: 767px)').matches) {
       document.dispatchEvent(new Event('trace:open-filters'))
     } else {
-      document.querySelector<HTMLInputElement>('[aria-label="Start date"]')?.focus()
+      document.dispatchEvent(new Event('trace:desktop-dates'))
     }
   }
   return <section className="reporting-state" role={kind === 'invalid' ? 'alert' : 'status'}>
