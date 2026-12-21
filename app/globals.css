@@ -103,7 +103,12 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .ui-select-check { position: absolute; right: 8px; color: #828A3E; }
 .dark .ui-select-check { color: #B5BC6F; }
 .ui-select-scroll { display: flex; justify-content: center; color: var(--on-surface-variant); }
-.ui-date-popover { width: min(330px, calc(100vw - 24px)); max-height: var(--radix-popover-content-available-height); overflow-y: auto; padding: 16px; display: grid; gap: 12px; }
+.ui-date-popover { width: min(330px, calc(100vw - 24px)); max-height: var(--radix-popover-content-available-height); overflow-y: auto; padding: 12px; display: grid; gap: 8px; scrollbar-width: thin; scrollbar-color: var(--outline-strong) transparent; }
+.ui-date-popover::-webkit-scrollbar { width: 6px; }
+.ui-date-popover::-webkit-scrollbar-thumb { background: var(--outline-strong); border-radius: 8px; }
+.ui-date-popover::-webkit-scrollbar-track { background: transparent; }
+.chart-value-tooltip { z-index: 110; display: grid; gap: 3px; padding: 8px 12px; border: 1px solid var(--outline-strong); border-radius: 8px; background: var(--surface-container); color: var(--on-surface); box-shadow: 0 4px 12px #0002; font-size: 13px; }
+.chart-value-tooltip-arrow { fill: var(--surface-container); }
 .ui-date-popover h2 { font-size: 18px; font-weight: 600; }
 .ui-popover-arrow { fill: var(--surface-container); }
 .ui-date-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -114,7 +119,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .ui-calendar .rdp-month { position: relative; }
 .ui-calendar .rdp-month_caption { display: flex; align-items: center; min-height: 34px; padding-right: 72px; }
 .ui-calendar .rdp-caption_label { font-weight: 600; font-size: 15px; }
-.ui-calendar .rdp-nav { position: absolute; top: 0; right: 0; display: flex; gap: 4px; }
+.ui-calendar .rdp-nav { position: absolute; top: 0; right: 0; display: flex; gap: 4px; z-index: 1; }
 .ui-calendar .rdp-button_previous, .ui-calendar .rdp-button_next { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--outline); border-radius: 7px; }
 .ui-calendar .rdp-chevron { width: 15px; height: 15px; fill: currentColor; }
 .ui-calendar .rdp-month_grid { border-collapse: collapse; }

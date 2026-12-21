@@ -16,7 +16,7 @@ export default function DateRangePicker({ filters }: { filters: AnalyticsFilters
   const end = filters.endDate ? dateOnly(filters.endDate) ?? '' : ''
   const [open, setOpen] = useState(false)
   const [draft, setDraft] = useState({ start, end })
-  const startInput = useRef<HTMLInputElement>(null)
+  const popover = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const show = () => { setDraft({ start, end }); setOpen(true) }
     document.addEventListener('trace:desktop-dates', show)
@@ -50,13 +50,16 @@ export default function DateRangePicker({ filters }: { filters: AnalyticsFilters
       {start} – {end}
     </Popover.Trigger>
     <Popover.Portal>
-      <Popover.Content className="ui-date-popover" sideOffset={8} align="start" collisionPadding={12}
-        onOpenAutoFocus={event => { event.preventDefault(); startInput.current?.focus() }}>
+      <Popover.Content ref={popover} className="ui-date-popover" sideOffset={8} align="start" collisionPadding={12}
+        onOpenAutoFocus={event => {
+          const day = popover.current?.querySelector<HTMLButtonElement>('.rdp-selected .rdp-day_button')
+          if (day) { event.preventDefault(); day.focus() }
+        }}>
         <h2>Date range</h2>
         <div className="date-presets">{presets.map(([label, from, to]) => <button type="button" key={label} aria-pressed={draft.start === from && draft.end === to} onClick={() => setDraft({ start: from, end: to })}>{label}</button>)}</div>
         <DateRangeCalendar start={draft.start} end={draft.end} onChange={(from, to) => setDraft({ start: from, end: to })} />
         <div className="ui-date-fields">
-          <label>Start date<input ref={startInput} type="date" value={draft.start} onChange={e => setDraft({ ...draft, start: e.target.value })} /></label>
+          <label>Start date<input type="date" value={draft.start} onChange={e => setDraft({ ...draft, start: e.target.value })} /></label>
           <label>End date<input type="date" value={draft.end} onChange={e => setDraft({ ...draft, end: e.target.value })} /></label>
         </div>
         {invalid && <p role="alert" className="filter-error">Enter valid dates with the end date on or after the start date.</p>}

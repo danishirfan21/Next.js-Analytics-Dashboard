@@ -7,7 +7,7 @@ test('overview summaries and chart respond to combined filters', async ({ page }
   await kpi(page, 'Visitors', '168')
   await kpi(page, 'Revenue', '$3,844')
   await expect(chart(page, 'Acquisition channels').getByText('Paid search', { exact: true })).toBeVisible()
-  await expect(chart(page, 'Customer segments').getByRole('img')).toHaveAttribute('aria-label', /New 100.0%/)
+  await expect(chart(page, 'Customer segments').getByRole('group', { name: /New 100.0%/ })).toBeVisible()
   const trends = chart(page, 'Traffic trends')
   await expect(trends.locator('svg.recharts-surface')).toBeVisible()
   await trends.getByRole('button', { name: 'Visitors' }).click()
@@ -132,5 +132,21 @@ test('engagement summary charts show formatted hover readings', async ({ page })
     const box = await plot.boundingBox()
     await plot.hover({ position: { x: Math.round(box!.width / 2), y: Math.round(box!.height / 2) } })
     await expect(region.getByText(reading, { exact: true })).toBeVisible()
+  }
+})
+
+test('bar and share charts expose value tooltips to keyboard users', async ({ page }) => {
+  for (const [route, target, reading] of [
+    ['/', /Organic search · 591 visitors/, '591 visitors'],
+    ['/', /New · 918 visitors/, '918 visitors'],
+    ['/acquisition', /Organic search · Revenue/, '$26,268'],
+    ['/customers?customer=premium', /Premium · Revenue/, '100.0% share'],
+  ] as const) {
+    await page.goto(route)
+    const mark = page.getByRole('img', { name: target }).first()
+    await mark.focus()
+    await expect(page.getByRole('tooltip')).toContainText(reading)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('tooltip')).toHaveCount(0)
   }
 })

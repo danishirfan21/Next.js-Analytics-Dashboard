@@ -27,7 +27,7 @@ test('filter controls retain keyboard focus and accessible semantics', async ({ 
     const trigger = page.getByRole('button', { name: '2025-01-01 – 2025-01-31' })
     await trigger.focus()
     await page.keyboard.press('Enter')
-    await expect(page.getByLabel('Start date')).toBeFocused()
+    await expect(page.locator('.ui-calendar .rdp-day_button:focus')).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(trigger).toBeFocused()
     expect(await trigger.evaluate(element => getComputedStyle(element).outlineStyle)).not.toBe('none')
