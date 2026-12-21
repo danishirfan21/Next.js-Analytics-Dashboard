@@ -64,9 +64,9 @@ it('toggles series and pins an accessible readout', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Visitors' }))
   expect(screen.getByRole('button', { name: 'Visitors' })).toHaveAttribute('aria-pressed', 'false')
   fireEvent.click(screen.getByRole('button', { name: 'Inspect first point' }))
-  expect(screen.getByRole('status')).toHaveTextContent('Page views: 20')
+  expect(screen.getByRole('status', { name: 'Pinned chart value' })).toHaveTextContent('Page views: 20')
   fireEvent.click(screen.getByRole('button', { name: 'Unpin' }))
-  expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  expect(screen.queryByRole('status', { name: 'Pinned chart value' })).not.toBeInTheDocument()
 })
 
 it('sorts numeric table values and exposes expandable rows', () => {

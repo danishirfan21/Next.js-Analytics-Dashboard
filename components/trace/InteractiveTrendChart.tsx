@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import { useReducedMotion } from './AnimatedValue'
+import ChartCanvas from './ChartCanvas'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { TrendPoint } from '@/types/analytics'
 import { formatCount, formatDuration, formatPercent } from '@/lib/reportFormatting'
@@ -9,6 +11,7 @@ type Series = { key: 'pageViews' | 'visitors' | 'bounceRate' | 'avgSessionDurati
 const formatValue = (key: Series['key'], value: number | null) => value === null ? '—' : key === 'bounceRate' ? formatPercent(value) : key === 'avgSessionDuration' ? formatDuration(value) : formatCount(value)
 
 export default function InteractiveTrendChart({ data, series, height = 255 }: { data: TrendPoint[]; series: Series[]; height?: number }) {
+  const reduced = useReducedMotion()
   const [hidden, setHidden] = useState<string[]>([])
   const [pinned, setPinned] = useState<number | null>(null)
   const enabled = series.filter(item => !hidden.includes(item.key))
@@ -17,7 +20,7 @@ export default function InteractiveTrendChart({ data, series, height = 255 }: { 
   const toggle = (key: string) => setHidden(current => current.includes(key) ? current.filter(k => k !== key) : visible.length > 1 ? [...current, key] : current)
   return <>
     <div className="trend-legend" aria-label="Chart series">{series.map(item => <button type="button" key={item.key} aria-pressed={visible.some(s => s.key === item.key)} onClick={() => toggle(item.key)}><span aria-hidden="true" style={{ color: item.color }}>━</span> {item.name}</button>)}</div>
-    <div style={{ height }} className="min-w-0">
+    <ChartCanvas height={height}>
       <ResponsiveContainer>
         <LineChart data={data} onClick={state => {
           if (typeof state.activeTooltipIndex === 'number') setPinned(state.activeTooltipIndex)
@@ -29,12 +32,12 @@ export default function InteractiveTrendChart({ data, series, height = 255 }: { 
             <strong>{label}</strong>
             {visible.map(item => <div key={item.key}>{item.name} · {formatValue(item.key, typeof payload.find(p => p.dataKey === item.key)?.value === 'number' ? Number(payload.find(p => p.dataKey === item.key)?.value) : null)}</div>)}
           </div> : null} />
-          {visible.map(item => <Line isAnimationActive={false} key={item.key} type="monotone" dataKey={item.key} name={item.name} stroke={item.color} strokeWidth={2.5} dot={data.length === 1} activeDot={{ r: 5 }} connectNulls={false} />)}
+          {visible.map(item => <Line isAnimationActive={!reduced} animationDuration={650} key={item.key} type="monotone" dataKey={item.key} name={item.name} stroke={item.color} strokeWidth={2.5} dot={data.length === 1} activeDot={{ r: 5 }} connectNulls={false} />)}
         </LineChart>
       </ResponsiveContainer>
-    </div>
+    </ChartCanvas>
     {series.length === 1 && <span className="sr-only">One series is displayed.</span>}
-    {selected && <div className="trend-readout" role="status">
+    {selected && <div className="trend-readout" role="status" aria-label="Pinned chart value">
       <div><strong>{selected.label}</strong>{visible.map(item => <span key={item.key}> · {item.name}: {formatValue(item.key, selected[item.key])}</span>)}</div>
       <button type="button" onClick={() => setPinned(null)}>Unpin</button>
     </div>}
