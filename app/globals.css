@@ -35,6 +35,7 @@
 .dark .date-panel .state-actions button:last-child { background: #B5BC6F; color: #1A1D00; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 .trend-legend, .trend-pin-control { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.trend-legend { margin-bottom: 16px; }
 .trend-legend button { color: var(--plum-muted); border-color: var(--plum-grid); }
 .trend-legend button[aria-pressed='false'] { opacity: .65; text-decoration: line-through; }
 .trend-tooltip, .trend-readout { background: #412939; color: #F2ECE4; border: 1px solid #593F50; padding: 8px 12px; border-radius: 6px; font-size: 13px; }
@@ -43,6 +44,8 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .trend-pin-control button, .trend-readout button { color: var(--on-plum); border-color: var(--plum-grid); }
 .mobile-report summary::marker { color: var(--on-surface-variant); }
 .mobile-report details[open] summary { color: var(--on-surface); }
+.mobile-report dt, .mobile-report summary { text-align: left; }
+.mobile-report dd { text-align: right; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) {
   .recharts-wrapper *, .recharts-surface * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
@@ -183,7 +186,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .segment-stack { display: grid; gap: 12px; }
 .segment-stack .trend-legend { margin: 0; }
 .segment-axis { display: flex; justify-content: space-between; margin-left: 116px; color: var(--plum-muted); font-size: 12px; border-top: 1px solid var(--plum-grid); padding-top: 6px; }
-.segment-stack > .mt-4 { margin-top: 0; }
+.segment-stack > .mt-4 { margin-top: 20px; flex-wrap: wrap; }
 .segment-stack-row > div { border-radius: 4px; }
 
 body {
