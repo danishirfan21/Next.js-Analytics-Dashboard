@@ -82,7 +82,8 @@ async function main() {
       await page.getByRole('heading', { name: 'Performance overview', level: 1 }).waitFor()
     })
     await measure('filterToRender', async () => {
-      await page.getByLabel('Customer type').selectOption('new')
+      await page.getByRole('combobox', { name: 'Customer type' }).click()
+      await page.getByRole('option', { name: 'New', exact: true }).click()
       await page.getByRole('region', { name: 'Key performance indicators' }).getByText('52,347', { exact: true }).waitFor()
     }, async () => {
       await page.getByRole('button', { name: 'Reset filters' }).click()

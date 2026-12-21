@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { chart, kpi } from './helpers'
+import { chart, kpi, chooseOption } from './helpers'
 
 test('overview summaries and chart respond to combined filters', async ({ page }) => {
   await page.goto('/?customer=new&channel=paid')
@@ -57,7 +57,7 @@ test('customer shares and table reflect the selected segment', async ({ page }) 
   await expect(page.getByRole('columnheader', { name: 'Revenue', exact: true })).toHaveAttribute('aria-sort', 'ascending')
   await page.getByRole('columnheader', { name: 'Revenue', exact: true }).getByRole('button').click()
   await expect(page.getByRole('table').getByRole('row').nth(1)).toContainText('Premium')
-  await page.getByLabel('Customer type').selectOption('new')
+  await chooseOption(page, 'Customer type', 'New')
   await kpi(page, 'Revenue', '$19,406')
   const row = page.getByRole('table').getByRole('row').filter({ hasText: 'New' })
   await expect(row).toContainText('918')
@@ -117,5 +117,20 @@ test('engagement tooltips format each metric in its own units', async ({ page })
     expect(box).not.toBeNull()
     await plot.hover({ position: { x: Math.round(box!.width / 2), y: Math.round(box!.height / 2) } })
     await expect(trend.getByText(value, { exact: true })).toBeVisible()
+  }
+})
+
+test('engagement summary charts show formatted hover readings', async ({ page }) => {
+  await page.goto('/engagement?start=2025-01-01&end=2025-01-01')
+  for (const [title, reading] of [
+    ['Bounce rate', 'Bounce rate · 33.5%'],
+    ['Average session duration', 'Average session duration · 3m 32s'],
+  ]) {
+    const region = page.getByRole('region', { name: title, exact: true })
+    const plot = region.locator('svg.recharts-surface')
+    await expect(plot).toBeVisible()
+    const box = await plot.boundingBox()
+    await plot.hover({ position: { x: Math.round(box!.width / 2), y: Math.round(box!.height / 2) } })
+    await expect(region.getByText(reading, { exact: true })).toBeVisible()
   }
 })

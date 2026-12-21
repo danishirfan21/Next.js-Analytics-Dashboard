@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test'
-import { kpi } from './helpers'
+import { kpi, chooseOption } from './helpers'
 
 test('customer, channel and date filters change actual totals and reset', async ({ page }) => {
   await page.goto('/')
   await kpi(page, 'Page views', '108,086')
-  await page.getByLabel('Customer type').selectOption('new')
+  await chooseOption(page, 'Customer type', 'New')
   await kpi(page, 'Page views', '52,347')
-  await page.getByLabel('Acquisition channel').selectOption('paid')
+  await chooseOption(page, 'Acquisition channel', 'Paid search')
   await kpi(page, 'Page views', '9,322')
   await kpi(page, 'Visitors', '168')
   await kpi(page, 'Revenue', '$3,844')

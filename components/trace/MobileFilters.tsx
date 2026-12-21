@@ -2,43 +2,81 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import * as Dialog from '@radix-ui/react-dialog'
 import { AnalyticsFilters } from '@/types/analytics'
-import { dateOnly, parseReportDate } from '@/lib/reportDates'
+import { dateOnly, parseReportDate, DEFAULT_REPORT_START, DEFAULT_REPORT_END } from '@/lib/reportDates'
+import Select, { channelOptions, customerOptions } from '@/components/ui/Select'
+import DateRangeCalendar from '@/components/ui/DateRangeCalendar'
 
 function dateValue(date: Date | null) { return date ? dateOnly(date) ?? '' : '' }
 
 export default function MobileFilters({ filters }: { filters: AnalyticsFilters }) {
-  const router = useRouter(); const pathname = usePathname(); const params = useSearchParams()
-  const [open, setOpen] = useState(false); const trigger = useRef<HTMLButtonElement>(null)
+  const router = useRouter()
+  const pathname = usePathname()
+  const params = useSearchParams()
+  const [open, setOpen] = useState(false)
   const returnFocus = useRef<HTMLElement | null>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const [draft, setDraft] = useState({
+    start: dateValue(filters.startDate), end: dateValue(filters.endDate),
+    customer: filters.userType, channel: filters.source,
+  })
   useEffect(() => {
-    const openFilters = () => {
-      returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : trigger.current
+    const show = () => {
+      returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
       setOpen(true)
     }
-    document.addEventListener('trace:open-filters', openFilters)
-    return () => document.removeEventListener('trace:open-filters', openFilters)
+    document.addEventListener('trace:open-filters', show)
+    return () => document.removeEventListener('trace:open-filters', show)
   }, [])
-  const [draft, setDraft] = useState({ start: dateValue(filters.startDate), end: dateValue(filters.endDate), customer: filters.userType, channel: filters.source })
-  useEffect(() => { if (!open) setDraft({ start: dateValue(filters.startDate), end: dateValue(filters.endDate), customer: filters.userType, channel: filters.source }) }, [filters, open])
   useEffect(() => {
-    if (!open) return
-    const triggerButton = returnFocus.current ?? trigger.current
-    const previousOverflow = document.body.style.overflow
-    const close = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false)
-      if (event.key === 'Tab') {
-        const controls = Array.from(document.querySelectorAll<HTMLElement>('#mobile-filter-panel button:not(:disabled), #mobile-filter-panel input, #mobile-filter-panel select'))
-        if (event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); controls[controls.length - 1]?.focus() }
-        else if (!event.shiftKey && document.activeElement === controls[controls.length - 1]) { event.preventDefault(); controls[0]?.focus() }
-      }
-    }
-    document.body.style.overflow = 'hidden'
-    document.querySelector<HTMLElement>('#mobile-filter-panel button')?.focus()
-    window.addEventListener('keydown', close)
-    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', close); triggerButton?.focus(); returnFocus.current = null }
-  }, [open])
+    if (!open) setDraft({
+      start: dateValue(filters.startDate), end: dateValue(filters.endDate),
+      customer: filters.userType, channel: filters.source,
+    })
+  }, [filters, open])
   const invalid = !parseReportDate(draft.start) || !parseReportDate(draft.end) || draft.start > draft.end
-  const apply = () => { if (invalid) return; const next = new URLSearchParams(params.toString()); next.set('start', draft.start); next.set('end', draft.end); if (draft.customer === 'all') next.delete('customer'); else next.set('customer', draft.customer); if (draft.channel === 'all') next.delete('channel'); else next.set('channel', draft.channel); router.replace(`${pathname}?${next}`, { scroll: false }); setOpen(false); trigger.current?.focus() }
-  return <div className="mobile-filters"><button ref={trigger} className="mobile-filter-toggle" aria-expanded={open} aria-controls="mobile-filter-panel" onClick={() => setOpen(true)}>Filters{(filters.userType !== 'all' || filters.source !== 'all' || dateValue(filters.startDate) !== '2025-01-01' || dateValue(filters.endDate) !== '2025-01-31') && <i />}</button>{open && <div className="mobile-filter-backdrop" role="presentation" onMouseDown={() => setOpen(false)}><section id="mobile-filter-panel" role="dialog" aria-modal="true" aria-label="Global reporting filters" className="mobile-filter-sheet" onMouseDown={(event) => event.stopPropagation()}><div className="mobile-filter-title"><h2>Filters</h2><button aria-label="Close filters" onClick={() => setOpen(false)}>×</button></div><label>Start date<input type="date" value={draft.start} onChange={(event) => setDraft({ ...draft, start: event.target.value })} /></label><label>End date<input type="date" value={draft.end} onChange={(event) => setDraft({ ...draft, end: event.target.value })} /></label><label>Customer type<select value={draft.customer} onChange={(event) => setDraft({ ...draft, customer: event.target.value as typeof draft.customer })}><option value="all">All customers</option><option value="new">New</option><option value="returning">Returning</option><option value="premium">Premium</option></select></label><label>Acquisition channel<select value={draft.channel} onChange={(event) => setDraft({ ...draft, channel: event.target.value as typeof draft.channel })}><option value="all">All channels</option><option value="organic">Organic search</option><option value="paid">Paid search</option><option value="social">Social</option><option value="direct">Direct</option><option value="referral">Referral</option></select></label>{invalid && <p role="alert" className="filter-error">Enter valid dates with the end date on or after the start date.</p>}<div className="mobile-filter-actions"><button onClick={() => setDraft({ start: '2025-01-01', end: '2025-01-31', customer: 'all', channel: 'all' })}>Reset</button><button onClick={() => setOpen(false)}>Cancel</button><button disabled={invalid} onClick={apply}>Apply filters</button></div></section></div>}</div>
+  const apply = () => {
+    if (invalid) return
+    const next = new URLSearchParams(params.toString())
+    next.set('start', draft.start); next.set('end', draft.end)
+    if (draft.customer === 'all') next.delete('customer'); else next.set('customer', draft.customer)
+    if (draft.channel === 'all') next.delete('channel'); else next.set('channel', draft.channel)
+    router.replace(`${pathname}?${next}`, { scroll: false })
+    setOpen(false)
+  }
+  return <div className="mobile-filters">
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger asChild><button ref={trigger} className="mobile-filter-toggle">Filters <i aria-hidden="true" /></button></Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="ui-dialog-overlay" />
+        <Dialog.Content id="mobile-filter-panel" className="mobile-filter-sheet ui-filter-sheet"
+          onCloseAutoFocus={event => {
+            if (returnFocus.current) {
+              event.preventDefault()
+              returnFocus.current.focus()
+              returnFocus.current = null
+            }
+          }}>
+          <div className="mobile-filter-title"><Dialog.Title>Global reporting filters</Dialog.Title><Dialog.Close asChild><button aria-label="Close filters">×</button></Dialog.Close></div>
+          <Dialog.Description className="sr-only">Adjust the reporting date range, customer and acquisition channel.</Dialog.Description>
+          <div className="ui-date-fields">
+            <label>Start date<input type="date" value={draft.start} onChange={event => setDraft({ ...draft, start: event.target.value })} /></label>
+            <label>End date<input type="date" value={draft.end} onChange={event => setDraft({ ...draft, end: event.target.value })} /></label>
+          </div>
+          <details className="ui-calendar-details"><summary>Choose dates on calendar</summary>
+            <DateRangeCalendar start={draft.start} end={draft.end} onChange={(start, end) => setDraft({ ...draft, start, end })} />
+          </details>
+          <div className="ui-field"><span>Customer type</span><Select label="Customer type" value={draft.customer} options={customerOptions} onChange={customer => setDraft({ ...draft, customer: customer as typeof draft.customer })} /></div>
+          <div className="ui-field"><span>Acquisition channel</span><Select label="Acquisition channel" value={draft.channel} options={channelOptions} onChange={channel => setDraft({ ...draft, channel: channel as typeof draft.channel })} /></div>
+          {invalid && <p role="alert" className="filter-error">Enter valid dates with the end date on or after the start date.</p>}
+          <div className="ui-actions">
+            <button className="ui-button" onClick={() => setDraft({ start: DEFAULT_REPORT_START, end: DEFAULT_REPORT_END, customer: 'all', channel: 'all' })}>Reset</button>
+            <Dialog.Close asChild><button className="ui-button">Cancel</button></Dialog.Close>
+            <button className="ui-button ui-button-primary" disabled={invalid} onClick={apply}>Apply filters</button>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  </div>
 }

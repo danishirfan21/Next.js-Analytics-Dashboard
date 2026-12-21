@@ -1,20 +1,20 @@
 import { test, expect } from '@playwright/test'
-import { kpi } from './helpers'
+import { kpi, chooseOption } from './helpers'
 
 test('filter drafts cancel, apply and reset without overflowing', async ({ page }) => {
   await page.goto('/')
   const trigger = page.getByRole('button', { name: 'Filters', exact: true })
   await trigger.click()
   const dialog = page.getByRole('dialog', { name: 'Global reporting filters' })
-  await dialog.getByLabel('Customer type').selectOption('new')
-  await dialog.getByLabel('Acquisition channel').selectOption('paid')
+  await chooseOption(page, 'Customer type', 'New')
+  await chooseOption(page, 'Acquisition channel', 'Paid search')
   await dialog.getByRole('button', { name: 'Cancel' }).click()
   await expect(trigger).toBeFocused()
   await kpi(page, 'Page views', '108,086')
   await trigger.click()
-  await expect(dialog.getByLabel('Customer type')).toHaveValue('all')
-  await dialog.getByLabel('Customer type').selectOption('new')
-  await dialog.getByLabel('Acquisition channel').selectOption('paid')
+  await expect(dialog.getByRole('combobox', { name: 'Customer type' })).toContainText('All customers')
+  await chooseOption(page, 'Customer type', 'New')
+  await chooseOption(page, 'Acquisition channel', 'Paid search')
   await dialog.getByRole('button', { name: 'Apply filters' }).click()
   await kpi(page, 'Page views', '9,322')
   await kpi(page, 'Revenue', '$3,844')
@@ -40,7 +40,7 @@ test('invalid mobile dates are blocked and Escape restores focus', async ({ page
 
 test('mobile sorting, expanded rows and bottom navigation remain usable', async ({ page }) => {
   await page.goto('/customers')
-  await page.getByLabel('Sort by').selectOption('totalRevenue')
+  await chooseOption(page, 'Sort by', 'Revenue')
   await page.getByRole('button', { name: 'Reverse sort order' }).click()
   const summary = page.getByText('Premium', { exact: true }).last()
   await summary.click()

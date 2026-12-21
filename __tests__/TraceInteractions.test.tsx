@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within, waitFor } from '@testing-library/react'
 import DateRangePicker from '@/components/trace/DateRangePicker'
 import MobileFilters from '@/components/trace/MobileFilters'
 import InteractiveTrendChart from '@/components/trace/InteractiveTrendChart'
@@ -21,7 +21,7 @@ jest.mock('recharts', () => ({
 const filters = { startDate: new Date('2025-01-01'), endDate: new Date('2025-01-31'), userType: 'new' as const, source: 'all' as const }
 beforeEach(() => { replace.mockClear() })
 
-it('applies a desktop preset while retaining other filters and dismisses with Escape', () => {
+it('applies a desktop preset while retaining other filters and dismisses with Escape', async () => {
   render(<DateRangePicker filters={filters} />)
   const trigger = screen.getByRole('button', { name: /2025-01-01/ })
   fireEvent.click(trigger)
@@ -30,7 +30,7 @@ it('applies a desktop preset while retaining other filters and dismisses with Es
   expect(replace).toHaveBeenCalledWith('/customers?customer=new&start=2025-01-25&end=2025-01-31', { scroll: false })
   fireEvent.click(trigger)
   fireEvent.keyDown(document, { key: 'Escape' })
-  expect(trigger).toHaveFocus()
+  await waitFor(() => expect(trigger).toHaveFocus())
   expect(screen.queryByLabelText('Choose date range')).not.toBeInTheDocument()
 })
 
@@ -49,13 +49,13 @@ it('discards mobile drafts on cancel and rejects reversed dates', () => {
   expect(replace).toHaveBeenCalledWith(expect.stringContaining('start=2025-01-01'), { scroll: false })
 })
 
-it('restores focus to the control that opened mobile filters', () => {
+it('restores focus to the control that opened mobile filters', async () => {
   render(<><button onClick={() => document.dispatchEvent(new Event('trace:open-filters'))}>Filter summary</button><MobileFilters filters={filters} /></>)
   const summary = screen.getByRole('button', { name: 'Filter summary' })
   summary.focus()
   fireEvent.click(summary)
-  fireEvent.keyDown(window, { key: 'Escape' })
-  expect(summary).toHaveFocus()
+  fireEvent.keyDown(document, { key: 'Escape' })
+  await waitFor(() => expect(summary).toHaveFocus())
 })
 
 it('toggles series and pins an accessible readout', () => {
