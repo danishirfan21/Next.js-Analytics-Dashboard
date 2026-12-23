@@ -9,10 +9,12 @@ interface GoogleTagManagerProps {
  * The container ID is public, but remains configurable per environment.
  */
 export default function GoogleTagManager({ containerId }: GoogleTagManagerProps) {
-  if (!containerId) return null
-
   return (
     <>
+      <Script id="gtm-configuration-check" strategy="afterInteractive">
+        {`console.info("[GTM] NEXT_PUBLIC_GTM_ID:", ${JSON.stringify(containerId || 'not configured').replace(/</g, '\\u003c')});`}
+      </Script>
+      {containerId && <>
       <Script id="google-tag-manager" strategy="afterInteractive">
         {`
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -31,6 +33,7 @@ export default function GoogleTagManager({ containerId }: GoogleTagManagerProps)
           title="Google Tag Manager"
         />
       </noscript>
+      </>}
     </>
   )
 }
